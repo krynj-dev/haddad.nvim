@@ -3,6 +3,26 @@ local palette = require("haddad.palette")
 
 local M = {}
 
+function M.load_variant(variant, opts)
+	local active = variant or "default"
+	local path = "haddad.variants." .. active .. "."
+	local highlights = {}
+	-- Load base theme
+	highlights = require(path .. "base").get(opts, palette)
+
+	-- Load enabled extensions
+	local extensions = opts.extensions or {}
+	for extension, enabled in pairs(extensions) do
+		if enabled then
+			local ok, ext = pcall(require, path .. extension)
+			if ok then
+				highlights = vim.tbl_deep_extend("force", highlights, ext.get(opts, palette))
+			end
+		end
+	end
+	return highlights
+end
+
 ---@param variant? string
 function M.setup(variant)
 	local config = require("haddad.config")
@@ -66,16 +86,10 @@ function M.setup(variant)
 		vim.g.terminal_color_14 = palette.cyan
 	end
 
-	-- Load base theme
-	theme.highlights = require("haddad.extensions.base").get(opts, palette)
-
-	-- Load enabled extensions
-	local extensions = opts.extensions or {}
-	for extension, enabled in pairs(extensions) do
-		if enabled then
-			local ext = require("haddad.extensions." .. extension)
-			theme.highlights = vim.tbl_deep_extend("force", theme.highlights, ext.get(opts, palette))
-		end
+	-- Load active variant
+	theme.highlights = M.load_variant("default", opts) or {}
+	if active then
+		theme.highlights = vim.tbl_extend("force", theme.highlights, M.load_variant(active, opts) or {})
 	end
 
 	-- Parse user defined overrides and apply them

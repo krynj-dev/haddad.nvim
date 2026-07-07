@@ -18,9 +18,9 @@
 ---@field lime string
 local palette = {
 	black = "#000000",
-	grey = "#404040",
+	grey = "#555555",
 	dark_grey = "#282828",
-	light_grey = "#A5A5A5",
+	light_grey = "#AAAAAA",
 	white = "#FFFFFF",
 	blue = "#0000FF",
 	red = "#FF0000",
@@ -28,12 +28,12 @@ local palette = {
 	yellow = "#FFFF00",
 	magenta = "#FF00FF",
 	cyan = "#00FFFF",
-	orange = "#FFA500",
-	pink = "#FF00A5",
-	purple = "#A500FF",
-	lightblue = "#00A5FF",
-	turquoise = "#00FFA5",
-	lime = "#A5FF00",
+	orange = "#FFAA00",
+	pink = "#FF00AA",
+	purple = "#AA00FF",
+	lightblue = "#00AAFF",
+	turquoise = "#00FFAA",
+	lime = "#AAFF00",
 }
 
 return palette

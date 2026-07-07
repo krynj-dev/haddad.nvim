@@ -36,8 +36,8 @@ function M.get(opts, t)
 		PmenuMatch = { fg = t.cyan, bg = t.grey },
 		PmenuMatchSel = { fg = t.cyan, bg = t.grey },
 
-		WinBar = { bg = t.white, fg = t.black },
-		WinBarNC = { bg = t.white, fg = t.black },
+		WinBar = { bg = t.dark_grey, fg = t.black },
+		WinBarNC = { bg = t.dark_grey, fg = t.black },
 
 		-- Syntax (colours match nvim config)
 		Comment = { fg = t.lime, italic = true },
@@ -71,7 +71,7 @@ function M.get(opts, t)
 		DiagnosticWarn = { fg = t.yellow, bold = true },
 		DiagnosticInfo = { fg = t.cyan },
 		DiagnosticHint = { fg = t.cyan },
-		DiagnosticUnnecessary = { fg = t.grey },
+		-- DiagnosticUnnecessary = { sp = t.grey, strikethrough = true },
 		DiagnosticDeprecated = { sp = t.yellow, strikethrough = true },
 
 		DiagnosticVirtualTextError = { fg = t.red },
@@ -81,8 +81,8 @@ function M.get(opts, t)
 
 		DiagnosticUnderlineError = { sp = t.red, underline = true },
 		DiagnosticUnderlineWarn = { sp = t.yellow, undercurl = true },
-		DiagnosticUnderlineInfo = { sp = t.cyan, undercurl = true },
-		DiagnosticUnderlineHint = { link = "DiagnosticHint" },
+		DiagnosticUnderlineInfo = { sp = t.cyan, underline = true },
+		DiagnosticUnderlineHint = { sp = t.cyan, undercurl = true },
 
 		-- Analogues (no direct nvim-config counterpart)
 		Conceal = { fg = t.grey },
